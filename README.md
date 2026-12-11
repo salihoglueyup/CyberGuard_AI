@@ -5,7 +5,6 @@
   <img src="https://img.shields.io/badge/TensorFlow-2.15+-orange?style=for-the-badge&logo=tensorflow" alt="TensorFlow">
   <img src="https://img.shields.io/badge/FastAPI-0.109+-green?style=for-the-badge&logo=fastapi" alt="FastAPI">
   <img src="https://img.shields.io/badge/React-18+-blue?style=for-the-badge&logo=react" alt="React">
-  <img src="https://img.shields.io/badge/Accuracy-99.96%25-success?style=for-the-badge" alt="Accuracy">
   <img src="https://img.shields.io/badge/API_Endpoints-150+-purple?style=for-the-badge" alt="Endpoints">
 </p>
 
@@ -35,8 +34,8 @@
 
 | Özellik | Açıklama |
 |---------|----------|
-| **SSA-LSTMIDS** | Makale mimarisi birebir uygulandı |
-| **Accuracy** | %99.96 (Makaleden %0.54 daha iyi) |
+| **SSA-LSTMIDS** | Makaledeki katman yapısı ve parametreler uygulandı; Salp Swarm ile hiperparametre araması eğitim akışına henüz bağlı değil |
+| **Değerlendirme** | Henüz güvenilir biçimde ölçülmedi, bkz. [Performans](#-performans) |
 | **Datasets** | CICIDS2017, NSL-KDD desteği |
 
 ### 🤖 AI Assistant
@@ -195,12 +194,12 @@ CyberGuard_AI/
 
 ### IDS Modelleri
 
-| Model | Mimari | Accuracy | Dosya |
-|-------|--------|----------|-------|
-| **SSA-LSTMIDS** | Conv1D(30) → LSTM(120) → Dense(512) | **99.96%** | `ssa_lstmids.py` |
-| **CNN+BiLSTM+Attention** | CNN → BiLSTM → Multi-Head Attention | ~99% | `attention.py` |
-| **Transformer IDS** | Positional → Encoder × 3 | ~98% | `transformer_ids.py` |
-| **Informer** | ProbSparse Attention | ~98% | `transformer_ids.py` |
+| Model | Mimari | Dosya |
+|-------|--------|-------|
+| **SSA-LSTMIDS** | Conv1D(30) → LSTM(120) → Dense(512) | `ssa_lstmids.py` |
+| **CNN+BiLSTM+Attention** | CNN → BiLSTM → Multi-Head Attention | `attention.py` |
+| **Transformer IDS** | Positional → Encoder × 3 | `transformer_ids.py` |
+| **Informer** | ProbSparse Attention | `transformer_ids.py` |
 
 ### Kullanım
 
@@ -359,20 +358,14 @@ docker-compose up -d
 
 ## 📈 Performans
 
-### SSA-LSTMIDS (CICIDS2017)
+**Bu depodaki yüksek doğruluk değerleri güvenilir bir ölçüm sayılmamalıdır** ve makaledeki sonuçlarla karşılaştırılamaz.
 
-| Metrik | Değer |
-|--------|-------|
-| **Accuracy** | 99.96% |
-| **Precision** | 99.96% |
-| **Recall** | 99.96% |
-| **F1-Score** | 99.96% |
+`scripts/training/train_paper_model.py` içinde:
 
-### Makale Karşılaştırması
+- Veri, 10 kayıtlık **örtüşen pencerelere** ayrıldıktan sonra eğitim ve test olarak rastgele bölünüyor; iki küme aynı kayıtları paylaşıyor.
+- Ölçekleyici, bölmeden önce **tüm veriye** uygulanıyor.
 
-| Model | Makale | Bizim |
-|-------|--------|-------|
-| SSA-LSTMIDS | 99.42% | **99.96%** ✅ |
+Yapılacaklar: bölmeyi pencerelerden önce yapmak, ölçekleyiciyi yalnızca eğitim verisine uydurmak ve modeli yeniden ölçmek. `model_artifacts/` altındaki sonuç dosyaları eski yöntemle üretilmiştir.
 
 ---
 
